@@ -1,0 +1,30 @@
+{
+  "note": "The default (paper) recipe written out explicitly. Using this file is identical to using no file; copy it and edit to try a variant, e.g. python run_benchmark.py --config my.json. Sections: 'all' (every method), 'benchmarks' (one benchmark), 'methods' (one method). configs/tuned.json is produced by tune.py.",
+  "all": {
+    "lambda_replay": 2.0,
+    "beta_kd": 0.5,
+    "gamma_repr": 0.5,
+    "consolidation_steps": 100,
+    "adaptation_steps": 50,
+    "n_consolidation_samples": 32,
+    "temperature": 2.0,
+    "w_u": 0.5,
+    "w_d": 0.5,
+    "tau_high": 0.6,
+    "tau_low": 0.25,
+    "q_consecutive": 2,
+    "cooldown_checkpoints": 5,
+    "probe_steps": 40,
+    "probe_min_gain": -0.01,
+    "probe_old_tolerance": 0.02,
+    "probe_z": 0.0,
+    "probe_max_steps": 0,
+    "probe_val_fraction": 0.4,
+    "growth_width": 8,
+    "block_dropout": 0.1,
+    "der_alpha": 0.3,
+    "der_beta": 0.5
+  },
+  "benchmarks": {},
+  "methods": {}
+}

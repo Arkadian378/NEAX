@@ -1,0 +1,5 @@
+# Keep LF line endings so the shell scripts also work after a checkout on Windows.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf

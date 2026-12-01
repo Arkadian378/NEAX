@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated paper."
+type: software
+title: "NEAX: Counterfactual Capacity Verification for Adaptive Neural Expansion in Continual Learning"
+authors:
+  - family-names: Ottiglio
+    given-names: Gabriele
+    affiliation: Sapienza University of Rome
+  - family-names: Scardapane
+    given-names: Simone
+    affiliation: Sapienza University of Rome
+license: MIT

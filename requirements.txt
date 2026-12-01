@@ -1,0 +1,11 @@
+# Core (training)
+torch>=2.1
+torchvision>=0.16
+avalanche-lib==0.6.0      # data streams (Split CIFAR-100/10, CORe50) and the Avalanche-native reference rows
+# Analysis
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+# Optional
+# pytest>=7                # tests/ also run without it: python tests/run_torchfree.py [--with-torch]

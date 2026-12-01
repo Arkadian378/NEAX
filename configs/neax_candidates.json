@@ -1,0 +1,23 @@
+{
+  "note": "Predeclared NEAX development candidates (overrides of the default configuration, evaluated by tune.py on the 10% training hold-out of Split CIFAR-100, seeds 30-32, never on test data). They are the 'joint' candidates J00-J19 of the first preprint renamed descriptively and re-expressed as overrides of the CURRENT default (the old J18), minus the two candidates that change the replay-buffer size (a protocol quantity shared by every method, studied separately in experiment e4_regimes).",
+  "candidates": {
+    "default": {},
+    "growth_width_16": {"growth_width": 16},
+    "growth_width_32": {"growth_width": 32},
+    "growth_width_64": {"growth_width": 64},
+    "replay_weight_1_0": {"lambda_replay": 1.0},
+    "replay_weight_0_5": {"lambda_replay": 0.5},
+    "replay_weight_1_0_growth_width_32": {"lambda_replay": 1.0, "growth_width": 32},
+    "distill_weight_2_0": {"beta_kd": 2.0},
+    "replay_1_0_distill_2_0_repr_0_25_growth_width_64": {"lambda_replay": 1.0, "beta_kd": 2.0, "gamma_repr": 0.25, "growth_width": 64},
+    "no_repr_consolidation_50": {"gamma_repr": 0.0, "consolidation_steps": 50},
+    "repr_1_0_consolidation_200_growth_width_32": {"gamma_repr": 1.0, "consolidation_steps": 200, "growth_width": 32},
+    "tau_high_1_2": {"tau_high": 1.2},
+    "tau_high_1_2_growth_width_64": {"tau_high": 1.2, "growth_width": 64},
+    "q1_cooldown_3": {"q_consecutive": 1, "cooldown_checkpoints": 3},
+    "bald_heavy_growth_width_32": {"w_u": 0.7, "w_d": 0.3, "growth_width": 32},
+    "cka_heavy_tau_high_1_0": {"w_u": 0.3, "w_d": 0.7, "tau_high": 1.0},
+    "adaptation_100_consolidation_150": {"adaptation_steps": 100, "consolidation_steps": 150},
+    "adaptation_25_consolidation_50_growth_width_32": {"adaptation_steps": 25, "consolidation_steps": 50, "growth_width": 32}
+  }
+}
