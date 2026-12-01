@@ -1,22 +1,9 @@
 # NEAX — counterfactual capacity verification for adaptive neural expansion
 
-Code for *NEAX: Counterfactual Capacity Verification for Adaptive Neural Expansion in Continual Learning*
+Code for _NEAX: Counterfactual Capacity Verification for Adaptive Neural Expansion in Continual Learning_
 (Ottiglio & Scardapane), reorganised for the revision of the preprint: one common protocol for every method,
 controls that isolate what the verifier contributes, paired statistics, and a suite that runs every experiment
 requested in the review (`docs/EXPERIMENTS.md`).
-
-> **Version 2.1** (December 2026): full code review run with PyTorch on CPU (155 tests pass, synthetic smoke pipeline
-> passes), opt-in id-based probe dedup, matching tables for the count-matched controls, adaptive-horizon verifier. See
-> `docs/FIXES.md` §G. Results computed with 2.0 keep their fingerprints.
->
-> **Status of 2.0.** This is a rewrite of the previous suite, written without access to PyTorch. What *was* run: 96 torch-free
-> tests (architecture/parameter arithmetic, schedules, acceptance policies, detector state machine, metrics,
-> statistics, configuration resolution, run fingerprints, analysis and tuning logic, suite command construction),
-> byte-compilation, and a static consistency checker (`scripts/check_static.py`: undefined names, imports, call
-> signatures, config fields). What was **not** run: everything that imports `torch` or Avalanche — models, trainer,
-> verifier, consolidation, data, runners — and the PyTorch tests in `tests/test_torch_*.py`.
-> **Run `python scripts/pipeline.py smoke` before anything else**; if a test fails, the failure message points at the
-> function.
 
 ## Quick start
 
@@ -90,18 +77,18 @@ docs/                    FIXES.md, EXPERIMENTS.md, VERIFIER_V2.md, PAPER_NOTES.m
 
 ## Benchmarks
 
-| key | description | network | classes | exp. | epochs | P_max | buffer |
-|---|---|---|---|---|---|---|---|
-| `cifar100_w050` | Split CIFAR-100 | CNN w = 0.5, 34,356 params | 100 | 10 | 5 | 80,000 | 1000 |
-| `cifar100_irregular_w050` | CIFAR-100, experiences of 5/15 classes | same | 100 | 10 | 5 | 80,000 | 1000 |
-| `core50_w050` | CORe50 NC (128×128) | CNN w = 0.5, 31,106 | 50 | 9 | 1 | 80,000 | 1000 |
-| `pmnist_mlp` | Permuted MNIST (domain-IL) | MLP, 12,786 | 10 | 10 | 1 | 45,000 | 1000 |
-| `cifar100_w025` | Split CIFAR-100 | CNN w = 0.25, 10,444 | 100 | 10 | 5 | 30,000 | 1000 |
-| `cifar10_w050` | Split CIFAR-10 (new) | CNN w = 0.5, 28,506 | 10 | 5 | 5 | 3·P₀ | 1000 |
-| `cifar100_w050_m5000` | Split CIFAR-100, buffer 5000 (new) | CNN w = 0.5 | 100 | 10 | 5 | 80,000 | 5000 |
-| `cifar100_w100` | Split CIFAR-100, wider start (new) | CNN w = 1.0, 122,884 | 100 | 10 | 5 | 3·P₀ | 1000 |
-| `cifar100_sweep_w{025,050,075,100,125}` | width study, P_max = 3·P₀ | | | | | | |
-| `synthetic` | wiring check only (random prototypes) | | | | | | |
+| key                                     | description                            | network                    | classes | exp. | epochs | P_max  | buffer |
+| --------------------------------------- | -------------------------------------- | -------------------------- | ------- | ---- | ------ | ------ | ------ |
+| `cifar100_w050`                         | Split CIFAR-100                        | CNN w = 0.5, 34,356 params | 100     | 10   | 5      | 80,000 | 1000   |
+| `cifar100_irregular_w050`               | CIFAR-100, experiences of 5/15 classes | same                       | 100     | 10   | 5      | 80,000 | 1000   |
+| `core50_w050`                           | CORe50 NC (128×128)                    | CNN w = 0.5, 31,106        | 50      | 9    | 1      | 80,000 | 1000   |
+| `pmnist_mlp`                            | Permuted MNIST (domain-IL)             | MLP, 12,786                | 10      | 10   | 1      | 45,000 | 1000   |
+| `cifar100_w025`                         | Split CIFAR-100                        | CNN w = 0.25, 10,444       | 100     | 10   | 5      | 30,000 | 1000   |
+| `cifar10_w050`                          | Split CIFAR-10 (new)                   | CNN w = 0.5, 28,506        | 10      | 5    | 5      | 3·P₀   | 1000   |
+| `cifar100_w050_m5000`                   | Split CIFAR-100, buffer 5000 (new)     | CNN w = 0.5                | 100     | 10   | 5      | 80,000 | 5000   |
+| `cifar100_w100`                         | Split CIFAR-100, wider start (new)     | CNN w = 1.0, 122,884       | 100     | 10   | 5      | 3·P₀   | 1000   |
+| `cifar100_sweep_w{025,050,075,100,125}` | width study, P_max = 3·P₀              |                            |         |      |        |        |        |
+| `synthetic`                             | wiring check only (random prototypes)  |                            |         |      |        |        |        |
 
 Adam, lr 10⁻³, minibatch 64, replay minibatch 64. `python run_suite.py --list` prints each experiment with its
 methods.
@@ -110,26 +97,25 @@ methods.
 
 `python run_suite.py --list` and `neax/methods.py` are the source of truth; short version:
 
-* **non-growing:** `naive`, `replay`, `replay_lam1` (λ_R = 1 of the preprint), `static_large` (3× wider);
-* **static at NEAX's final size (same seed):** `static_final_uniform|channels|feat`;
-* **NEAX and variants:** `neax`, `neax_gain0|gain_pos` (threshold), `neax_no_dedup` (probe pools of the preprint),
+- **non-growing:** `naive`, `replay`, `replay_lam1` (λ_R = 1 of the preprint), `static_large` (3× wider);
+- **static at NEAX's final size (same seed):** `static_final_uniform|channels|feat`;
+- **NEAX and variants:** `neax`, `neax_gain0|gain_pos` (threshold), `neax_no_dedup` (probe pools of the preprint),
   `neax_zero_gate`, `neax_gradmax`;
-* **verifier controls (same detector):** `neax_detector_only`, `neax_random_exact`, `neax_random_bernoulli`;
-* **evidence-based verifier (v2, not yet evaluated, `docs/VERIFIER_V2.md`):** `neax_kz`, `neax_kz_fixed`, `neax_kz_wide`,
+- **verifier controls (same detector):** `neax_detector_only`, `neax_random_exact`, `neax_random_bernoulli`;
+- **evidence-based verifier (v2, not yet evaluated, `docs/VERIFIER_V2.md`):** `neax_kz`, `neax_kz_fixed`, `neax_kz_wide`,
   with their own matched controls `kz_random_exact`, `kz_static_final_channels|feat` (anchored on `neax_kz`);
-* **adaptive-horizon verifier (MCTS-inspired, not yet evaluated, `docs/VERIFIER_ADAPTIVE.md`):** `neax_adaptive`,
+- **adaptive-horizon verifier (MCTS-inspired, not yet evaluated, `docs/VERIFIER_ADAPTIVE.md`):** `neax_adaptive`,
   `neax_adaptive_z0`, `neax_adaptive_iddedup`, with matched controls `adaptive_random_exact`, `adaptive_random_matched`,
   `adaptive_static_final_channels|feat` (anchored on `neax_adaptive`);
-* **calendar controls:** `scheduled3`, `scheduled_legacy` (the preprint's), `scheduled_matched`, `random_matched`,
+- **calendar controls:** `scheduled3`, `scheduled_legacy` (the preprint's), `scheduled_matched`, `random_matched`,
   `headonly_matched` (extra compute, no extra parameters);
-* **other published baselines:** in-house online `der`, `derpp`; non-canonical `den_style`, `der_expand_style`;
+- **other published baselines:** in-house online `der`, `derpp`; non-canonical `den_style`, `der_expand_style`;
   Avalanche reference rows `ewc`, `lwf`, `der_native`, `derpp_native` (CIFAR-100 only).
 
 Methods that depend on NEAX's run of the same seed are executed after it; their configuration is derived from NEAX's
 `summary` (never guessed), and their fingerprint includes NEAX's. (`kz_*` controls depend on the `neax_kz` run instead.)
 
 ## Configuration
-
 
 `NEAXConfig` (`neax/config.py`) holds every option; a result file stores the complete resolved config. Precedence, low
 to high: code defaults < benchmark < config-file `all` < config-file `benchmarks` < method recipe < config-file `methods`
@@ -145,7 +131,7 @@ python run_benchmark.py --benchmark pmnist_mlp --methods replay neax --config co
 `results/<benchmark>/<method>_seed<k>.json` holds the accuracy matrix, metrics, a summary (parameters, FLOPs, update
 counts, proposals/acceptances), every expansion event, every κ measurement (with standard error) and the detector log.
 `analyze.py` never re-runs anything: it reads these files. Accuracies are in %, differences in percentage points,
-"reference minus method", paired by seed; the *verdict* column is `inconclusive` unless the Holm-adjusted exact
+"reference minus method", paired by seed; the _verdict_ column is `inconclusive` unless the Holm-adjusted exact
 permutation p value is below 0.05 and the bootstrap interval excludes zero.
 
 ## Tests
